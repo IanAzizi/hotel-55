@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اتاق‌های هتل 55</title>
+<style>
+/* فونت و پایه */
+@font-face {
+    font-family: 'DoranFanum';
+    src: url('DORANFANUM-REGULAR.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DoranFanum", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#f5f6f8; line-height:1.6; color:#073431;}
+a{text-decoration:none;color:inherit;}
+
+/* منو بالا */
+nav.main-nav {
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  width: 100%; z-index: 30;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.nav-inner {
+  max-width:1200px;
+  margin:0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 30px;
+}
+.brand img.logo{height:60px;width:auto;}
+.menu{display:flex;gap:20px;}
+.menu a{font-weight:500;color:#073431;transition:.2s;}
+.menu a:hover{color:#007a73;}
+.cta{padding:8px 16px;border:1px solid #007a73;border-radius:0px;color:#007a73;cursor:pointer;font-weight:600;transition:.2s;}
+.cta:hover{background:#007a73;color:white;}
+
+/* container */
+.container{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+/* Hero */
+.hero-section{padding:110px 0 50px;text-align:center;}
+.hero-section h1{font-size:38px;margin-bottom:12px;}
+.hero-section p{font-size:18px;color:#555;}
+
+/* Services Section */
+.services-section{padding:60px 0;}
+.services-section h2{text-align:center;font-size:26px;margin-bottom:30px;}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.service-card{
+  background:white;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+  overflow:hidden;
+  text-align:center;
+  transition:0.3s;
+  padding-bottom:15px;
+}
+.service-card img{width:100%;height:120px;object-fit:cover;}
+.service-card h3{margin:10px 0;font-size:18px;}
+.service-card p{font-size:14px;color:#555;padding:0 10px;}
+
+/* Rooms Section */
+.rooms-section{padding:60px 0;}
+.rooms-section h2{text-align:center;font-size:26px;margin-bottom:30px;}
+.rooms-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+.room-card{
+  background:white;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+  overflow:hidden;
+  transition:.3s;
+  /* border-radius:10px; */
+}
+.room-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,0.12);}
+.room-card img{width:100%;height:180px;object-fit:cover;}
+.room-card .info{padding:15px;text-align:right;}
+.room-card h3{font-size:20px;margin-bottom:8px;}
+.room-card p.price{font-size:16px;color:#007a73;font-weight:600;margin-bottom:12px;}
+.room-card .btn{
+  display:inline-block;
+  padding:8px 14px;
+  background:#007a73;
+  color:white;
+  /* border-radius:6px; */
+  font-size:14px;
+  transition:.2s;
+}
+.room-card .btn:hover{background:#055c56;}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-inner{flex-direction:column;gap:12px;}
+  .menu{flex-wrap:wrap;justify-content:center;}
+}
+.footer {
+  background-color: #073431;
+  color: #ffffff;
+  padding: 40px 20px 20px 20px;
+  font-family: "DoranFanum", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+.footer-logo img {
+  width: 120px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.footer-logo p {
+  font-size: 14px;
+  color: #e0e0e0;
+}
+
+.footer-contact h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.footer-contact p,
+.footer-contact a {
+  font-size: 14px;
+  color: #e0e0e0;
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+.footer-contact a:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #c0c0c0;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body dir="rtl">
+
+<!-- منو بالا -->
+<nav class="main-nav" aria-label="منوی اصلی">
+  <div class="nav-inner">
+    <div class="brand">
+      <a href="#"><img src="logo.png" alt="هتل 55" class="logo"></a>
+    </div>
+    <div class="menu">
+      <a href="index.html">خانه</a>
+      <a href="room.html">اتاق‌ها</a>
+      <a href="services.html">خدمات</a>
+      <a href="aboutus.html">درباره</a>
+      <a href="contact.html">تماس</a>
+    </div>
+    <div class="cta">ورود / ثبت‌نام</div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <h1>اتاق‌های لوکس هتل 55</h1>
+    <p>با انتخاب هر اتاق، تجربه‌ای فراموش‌نشدنی و آرامش‌بخش در قلب بندرعباس مال خواهید داشت.</p>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section">
+  <div class="container">
+    <h2>خدمات مشترک اتاق‌ها</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="film.webp" alt="فیلیمو">
+        <h3>اشتراک فیلیمو</h3>
+        <p>اشتراک فیلیمو اختصاصی برای هر اتاق</p>
+      </div>
+      <div class="service-card">
+        <img src="Fast-wifi.jpg" alt="اینترنت">
+        <h3>اینترنت پر سرعت</h3>
+        <p>اینترنت اختصاصی و پرسرعت در همه اتاق‌ها</p>
+      </div>
+      <div class="service-card">
+        <img src="bndmall.JPG" alt="مال">
+        <h3>مجاورت با بندرعباس مال</h3>
+        <p>نزدیک‌ترین دسترسی به بهترین مرکز خرید جنوب کشور</p>
+      </div>
+      <div class="service-card">
+        <img src="parking.jpg" alt="پارکینگ">
+        <h3>پارکینگ اختصاصی</h3>
+        <p>پارکینگ امن و راحت برای میهمانان</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms Section -->
+<section class="rooms-section">
+  <div class="container">
+    <h2>لیست اتاق‌ها و قیمت</h2>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <img src="room1.jpg" alt="دو تخته توئین VIP">
+        <div class="info">
+          <h3>دو تخته توئین VIP</h3>
+          <p class="price">98,000,000 ریال</p>
+          <a href="rooms/2-bed-vip.html" class="btn">رزرو</a>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="room2.jpg" alt="دو تخته دابل استاندارد">
+        <div class="info">
+          <h3>دو تخته دابل استاندارد</h3>
+          <p class="price">84,000,000 ریال</p>
+          <a href="rooms/2-bed-dubel-standard.html" class="btn">رزرو</a>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="room3.jpg" alt="دو تخته توئین استاندارد">
+        <div class="info">
+          <h3>دو تخته توئین استاندارد</h3>
+          <p class="price">84,000,000 ریال</p>
+          <a href="rooms/2-bed-twin-standard.html" class="btn">رزرو</a>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="room6.jpg" alt="سوئیت کانکت VIP جکوزی">
+        <div class="info">
+          <h3>سوئیت کانکت </h3>
+          <p class="price">169,000,000 ریال</p>
+          <a href="rooms/conect.html" class="btn">رزرو</a>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="room7.jpg" alt="سه تخته VIP (تریپل)">
+        <div class="info">
+          <h3>سه تخته</h3>
+          <p class="price">112,000,000 ریال</p>
+          <a href="rooms/3-bed.html" class="btn">رزرو</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="logo.png" alt="هتل 55">
+      <p>تجربه اقامت لوکس و آرامش‌بخش در هتل 55 بندرعباس مال</p>
+    </div>
+    <div class="footer-contact">
+      <h3>اطلاعات تماس</h3>
+      <p>آدرس: بندرعباس، خیابان ایثار، مجتمع بندرعباس مال</p>
+      <p>شماره تماس: 076 3141 0000</p>
+      <p>اینستاگرام: 
+        <a href="https://www.instagram.com/hotel55.bandarmall/" target="_blank">@hotel55.bandarmall</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 هتل 55. تمام حقوق محفوظ است.</p>
+  </div>
+</footer>
+</body>
+</html>
